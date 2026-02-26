@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  test-db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: notify_test
+      POSTGRES_USER: notify
+      POSTGRES_PASSWORD: notify123
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U notify"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  test-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    environment:
+      DATABASE_URL: postgres://notify:notify123@test-db:5432/notify_test?sslmode=disable
+    depends_on:
+      test-db:
+        condition: service_healthy
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: ["go", "test", "-v", "./..."]

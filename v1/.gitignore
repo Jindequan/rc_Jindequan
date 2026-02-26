@@ -1,0 +1,33 @@
+# Go build/test artifacts
+*.test
+*.out
+coverage.out
+coverage.html
+
+# Binaries & build dirs
+/bin
+/build
+/dist
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Env & local config
+.env
+.env.*
+!.env.example
+*.local
+*.secret
+
+# Logs
+*.log
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store

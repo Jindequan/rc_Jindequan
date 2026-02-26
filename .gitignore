@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Local tools
+.claude/
+
+# Env & secrets
+.env
+.env.*
+!v1/.env.example
+
+# Logs
+*.log
+
+# Vim/Swap
+*.swp
+*.swo
